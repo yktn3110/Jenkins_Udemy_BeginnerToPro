@@ -1,0 +1,19 @@
+pipeline {
+    agent any
+    
+    parameters {
+        string(defaultValue: "", description: "Deployment name", name: "deployName")
+        choice(choices:["EU-WEST-2A", "EU-WEST-2B", "EU-WEST-2C"],description: "what AZ?", name: "azDeploy")
+        booleanParam(defaultValue: false, description: "CONFIRM DEPLOYMENT?", name: "confirmDeploy")
+    }
+
+    stages {
+        stage('Deploy') {
+            steps {
+                echo "String set to ${deployName}\n"
+                echo "Choice is set to ${azDeploy}\n"
+                echo "Boolean is set to ${confirmDeploy}\n"
+            }
+        }
+    }
+}
